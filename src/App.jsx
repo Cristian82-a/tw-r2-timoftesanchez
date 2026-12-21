@@ -1,7 +1,10 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import categorias from './data/componentes.json'
 import Cabecera from './components/Cabecera'
 import Categoria from './components/Categoria'
+import Resumen from './components/Resumen'
+
+const IVA = 0.21
 
 function App() {
   // Pieza elegida en cada categoría: { procesador: 'cpu-r5-7600', placa: 'mb-b650', ... }
@@ -18,7 +21,23 @@ function App() {
     })
   }
 
-  const numeroElegidas = Object.keys(seleccion).length
+  // Una línea por categoría con su pieza elegida (o null).
+  // useMemo: solo se recalcula cuando cambia la selección.
+  const lineas = useMemo(
+    () =>
+      categorias.map((categoria) => ({
+        categoria,
+        pieza: categoria.piezas.find((pieza) => pieza.id === seleccion[categoria.id]) ?? null,
+      })),
+    [seleccion]
+  )
+
+  // Base imponible, IVA y total con IVA
+  const totales = useMemo(() => {
+    const base = lineas.reduce((suma, { pieza }) => suma + (pieza ? pieza.precio : 0), 0)
+    const iva = base * IVA
+    return { base, iva, total: base + iva }
+  }, [lineas])
 
   return (
     <div className="min-h-screen bg-slate-100">
@@ -37,12 +56,9 @@ function App() {
           ))}
         </div>
 
-        {/* Columna derecha: aquí irá el resumen */}
-        <aside className="rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-200">
-          <h2 className="text-lg font-bold text-slate-800">🧾 Resumen</h2>
-          <p className="mt-2 text-sm text-slate-500">
-            Piezas elegidas: <strong>{numeroElegidas}</strong> de {categorias.length}
-          </p>
+        {/* Columna derecha: resumen fijo (sticky) en escritorio, abajo en móvil */}
+        <aside className="lg:sticky lg:top-6 lg:self-start">
+          <Resumen lineas={lineas} totales={totales} porcentajeIva={IVA} />
         </aside>
       </main>
     </div>
