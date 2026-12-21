@@ -1,0 +1,75 @@
+[
+  {
+    "id": "procesador",
+    "nombre": "Procesador",
+    "icono": "🧠",
+    "piezas": [
+      { "id": "cpu-r5-7600", "nombre": "AMD Ryzen 5 7600", "precio": 199, "socket": "AM5", "consumo": 65, "caracteristicas": ["6 núcleos / 12 hilos", "Hasta 5,1 GHz", "Socket AM5"] },
+      { "id": "cpu-r7-7800x3d", "nombre": "AMD Ryzen 7 7800X3D", "precio": 389, "socket": "AM5", "consumo": 120, "caracteristicas": ["8 núcleos / 16 hilos", "Hasta 5,0 GHz", "Socket AM5"] },
+      { "id": "cpu-i5-14600k", "nombre": "Intel Core i5-14600K", "precio": 279, "socket": "LGA1700", "consumo": 180, "caracteristicas": ["14 núcleos / 20 hilos", "Hasta 5,3 GHz", "Socket LGA1700"] },
+      { "id": "cpu-i7-14700k", "nombre": "Intel Core i7-14700K", "precio": 399, "socket": "LGA1700", "consumo": 250, "caracteristicas": ["20 núcleos / 28 hilos", "Hasta 5,6 GHz", "Socket LGA1700"] }
+    ]
+  },
+  {
+    "id": "placa",
+    "nombre": "Placa base",
+    "icono": "🔌",
+    "piezas": [
+      { "id": "mb-b650", "nombre": "MSI B650 Gaming Plus", "precio": 149, "socket": "AM5", "consumo": 30, "caracteristicas": ["Chipset B650", "Formato ATX", "Socket AM5"] },
+      { "id": "mb-x670e", "nombre": "ASUS ROG Strix X670E-F", "precio": 289, "socket": "AM5", "consumo": 40, "caracteristicas": ["Chipset X670E", "Formato ATX", "Socket AM5"] },
+      { "id": "mb-b760", "nombre": "Gigabyte B760M DS3H", "precio": 119, "socket": "LGA1700", "consumo": 30, "caracteristicas": ["Chipset B760", "Formato Micro-ATX", "Socket LGA1700"] },
+      { "id": "mb-z790", "nombre": "ASUS TUF Gaming Z790-Plus", "precio": 239, "socket": "LGA1700", "consumo": 40, "caracteristicas": ["Chipset Z790", "Formato ATX", "Socket LGA1700"] }
+    ]
+  },
+  {
+    "id": "ram",
+    "nombre": "Memoria RAM",
+    "icono": "💾",
+    "piezas": [
+      { "id": "ram-16", "nombre": "Kingston Fury Beast 16 GB", "precio": 59, "consumo": 5, "caracteristicas": ["2 x 8 GB", "DDR5 5600 MHz"] },
+      { "id": "ram-32", "nombre": "Corsair Vengeance 32 GB", "precio": 109, "consumo": 8, "caracteristicas": ["2 x 16 GB", "DDR5 6000 MHz"] },
+      { "id": "ram-64", "nombre": "G.Skill Trident Z5 64 GB", "precio": 209, "consumo": 12, "caracteristicas": ["2 x 32 GB", "DDR5 6000 MHz"] }
+    ]
+  },
+  {
+    "id": "almacenamiento",
+    "nombre": "Almacenamiento",
+    "icono": "🗄️",
+    "piezas": [
+      { "id": "ssd-1tb", "nombre": "Crucial P3 Plus 1 TB", "precio": 69, "consumo": 6, "caracteristicas": ["SSD NVMe M.2", "Hasta 5000 MB/s"] },
+      { "id": "ssd-2tb", "nombre": "Samsung 990 Pro 2 TB", "precio": 169, "consumo": 8, "caracteristicas": ["SSD NVMe M.2", "Hasta 7450 MB/s"] },
+      { "id": "hdd-2tb", "nombre": "Seagate BarraCuda 2 TB", "precio": 59, "consumo": 6, "caracteristicas": ["Disco duro HDD", "7200 rpm"] }
+    ]
+  },
+  {
+    "id": "grafica",
+    "nombre": "Tarjeta gráfica",
+    "icono": "🎮",
+    "piezas": [
+      { "id": "gpu-4060", "nombre": "NVIDIA GeForce RTX 4060", "precio": 299, "consumo": 115, "caracteristicas": ["8 GB GDDR6", "Ideal para 1080p"] },
+      { "id": "gpu-7700xt", "nombre": "AMD Radeon RX 7700 XT", "precio": 429, "consumo": 245, "caracteristicas": ["12 GB GDDR6", "Ideal para 1440p"] },
+      { "id": "gpu-4070s", "nombre": "NVIDIA GeForce RTX 4070 Super", "precio": 609, "consumo": 220, "caracteristicas": ["12 GB GDDR6X", "Ideal para 1440p"] },
+      { "id": "gpu-4080s", "nombre": "NVIDIA GeForce RTX 4080 Super", "precio": 1029, "consumo": 320, "caracteristicas": ["16 GB GDDR6X", "Ideal para 4K"] }
+    ]
+  },
+  {
+    "id": "fuente",
+    "nombre": "Fuente de alimentación",
+    "icono": "⚡",
+    "piezas": [
+      { "id": "psu-550", "nombre": "Corsair CX550", "precio": 59, "potencia": 550, "caracteristicas": ["550 W", "Certificación 80 Plus Bronze"] },
+      { "id": "psu-750", "nombre": "Corsair RM750e", "precio": 99, "potencia": 750, "caracteristicas": ["750 W", "Certificación 80 Plus Gold"] },
+      { "id": "psu-1000", "nombre": "Seasonic Focus GX-1000", "precio": 179, "potencia": 1000, "caracteristicas": ["1000 W", "Certificación 80 Plus Gold"] }
+    ]
+  },
+  {
+    "id": "caja",
+    "nombre": "Caja",
+    "icono": "🖥️",
+    "piezas": [
+      { "id": "caja-basica", "nombre": "Nox Hummer TGM", "precio": 49, "caracteristicas": ["Semitorre ATX", "Lateral de cristal"] },
+      { "id": "caja-media", "nombre": "NZXT H5 Flow", "precio": 89, "caracteristicas": ["Semitorre ATX", "Frontal de malla"] },
+      { "id": "caja-premium", "nombre": "Lian Li O11 Dynamic", "precio": 149, "caracteristicas": ["Torre ATX", "Doble panel de cristal"] }
+    ]
+  }
+]
