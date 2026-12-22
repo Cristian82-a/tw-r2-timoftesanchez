@@ -6,6 +6,7 @@ import Resumen from './components/Resumen'
 import Avisos from './components/Avisos'
 import Configuraciones from './components/Configuraciones'
 import FiltroGama from './components/FiltroGama'
+import Comparador from './components/Comparador'
 import { comprobarCompatibilidad } from './utils/compatibilidad'
 import { guardarDato, leerDato } from './utils/almacenamiento'
 import { GAMAS, estaEnGama } from './utils/gamas'
@@ -162,6 +163,12 @@ function App() {
           />
         </aside>
       </main>
+
+      {/* Comparador FUERA del <main>: así el resumen sticky deja de estar fijo
+          al terminar el <main> y no se monta encima (ampliación) */}
+      <div className="mx-auto max-w-7xl px-4 pb-10 sm:px-6">
+        <Comparador guardadas={guardadas} categorias={categorias} iva={IVA} />
+      </div>
     </div>
   )
 }
