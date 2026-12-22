@@ -5,13 +5,18 @@ import Categoria from './components/Categoria'
 import Resumen from './components/Resumen'
 import Avisos from './components/Avisos'
 import Configuraciones from './components/Configuraciones'
+import FiltroGama from './components/FiltroGama'
 import { comprobarCompatibilidad } from './utils/compatibilidad'
 import { guardarDato, leerDato } from './utils/almacenamiento'
+import { GAMAS, estaEnGama } from './utils/gamas'
 
 const IVA = 0.21
 const MAX_GUARDADAS = 3
 const CLAVE_ACTUAL = 'configurador-pc-actual'
 const CLAVE_GUARDADAS = 'configurador-pc-guardadas'
+
+// Número total de piezas del catálogo
+const TOTAL_PIEZAS = categorias.reduce((suma, categoria) => suma + categoria.piezas.length, 0)
 
 function App() {
   // Pieza elegida en cada categoría. Se recupera del localStorage al arrancar.
@@ -22,6 +27,9 @@ function App() {
     const lista = leerDato(CLAVE_GUARDADAS, [])
     return Array.isArray(lista) ? lista : []
   })
+
+  // Gama de precio del filtro (ampliación)
+  const [gamaId, setGamaId] = useState('todas')
 
   // Persistencia con useEffect: se guarda cada vez que cambian
   useEffect(() => {
@@ -69,6 +77,17 @@ function App() {
   const { avisos, consumo } = useMemo(() => comprobarCompatibilidad(lineas), [lineas])
   const hayErrores = avisos.some((aviso) => aviso.tipo === 'error')
 
+  // Catálogo filtrado por la gama de precio elegida
+  const categoriasFiltradas = useMemo(() => {
+    const gama = GAMAS.find((g) => g.id === gamaId) ?? GAMAS[0]
+    return categorias.map((categoria) => ({
+      ...categoria,
+      piezas: categoria.piezas.filter((pieza) => estaEnGama(pieza.precio, gama)),
+    }))
+  }, [gamaId])
+
+  const piezasVisibles = categoriasFiltradas.reduce((suma, categoria) => suma + categoria.piezas.length, 0)
+
   // ----- Configuraciones guardadas -----
   function guardarConfiguracion(nombre) {
     if (guardadas.length >= MAX_GUARDADAS) return
@@ -96,13 +115,20 @@ function App() {
 
       {/* grid-cols-1 + min-w-0: en móvil la columna puede encogerse y no se sale de la pantalla */}
       <main className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-6 sm:px-6 lg:grid-cols-3">
-        {/* Columna izquierda: las categorías con sus piezas */}
+        {/* Columna izquierda: filtro y categorías con sus piezas */}
         <div className="min-w-0 space-y-6 lg:col-span-2">
-          {categorias.map((categoria) => (
+          <FiltroGama
+            gamaActiva={gamaId}
+            onCambiar={setGamaId}
+            piezasVisibles={piezasVisibles}
+            piezasTotales={TOTAL_PIEZAS}
+          />
+
+          {categoriasFiltradas.map((categoria, indice) => (
             <Categoria
               key={categoria.id}
               categoria={categoria}
-              piezaElegidaId={seleccion[categoria.id]}
+              piezaElegida={lineas[indice].pieza}
               onElegir={elegirPieza}
             />
           ))}
