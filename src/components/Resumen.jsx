@@ -1,7 +1,7 @@
 import { formatearPrecio } from '../utils/formato'
 
-// Resumen de la configuración: piezas elegidas, base, IVA y total
-function Resumen({ lineas, totales, porcentajeIva }) {
+// Resumen de la configuración: piezas elegidas, base, IVA, total y botón de reiniciar
+function Resumen({ lineas, totales, porcentajeIva, onReiniciar }) {
   const elegidas = lineas.filter((linea) => linea.pieza).length
 
   return (
@@ -54,6 +54,16 @@ function Resumen({ lineas, totales, porcentajeIva }) {
         </div>
       </dl>
       <p className="mt-2 text-xs text-slate-400">Los precios del catálogo no incluyen IVA.</p>
+
+      <button
+        type="button"
+        onClick={onReiniciar}
+        disabled={elegidas === 0}
+        className="mt-4 w-full rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700
+          hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        ↺ Reiniciar configuración
+      </button>
     </div>
   )
 }
